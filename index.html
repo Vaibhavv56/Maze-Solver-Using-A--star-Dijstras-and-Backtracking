@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maze Visualizer Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div>
+        <h1>Maze Visualizer Lab</h1>
+        <p id="log-line">Preset maze loaded. Switch to Custom mode to draw or erase walls.</p>
+      </div>
+      <div class="top-right">
+        <span class="badge" id="status-badge">IDLE</span>
+        <span class="badge badge-accent" id="algo-badge">NO ALGO</span>
+      </div>
+    </header>
+
+    <section class="maze-panel">
+      <div class="maze-head">
+        <div class="mode-group">
+          <label for="maze-mode">Maze Mode</label>
+          <select id="maze-mode">
+            <option value="preset" selected>Preset Obstacles</option>
+            <option value="custom">Custom Draw Mode</option>
+          </select>
+        </div>
+        <div class="stats-inline">
+          <span>Visited: <b id="stat-visited">0</b></span>
+          <span>Path: <b id="stat-path">0</b></span>
+          <span>Time: <b id="stat-time">0ms</b></span>
+        </div>
+      </div>
+
+      <div class="maze-shell">
+        <div id="maze"></div>
+      </div>
+    </section>
+
+    <section class="control-strip">
+      <div class="algo-group">
+        <button class="pill active" id="btn-astar" onclick="runAlgorithm('astar')">A*</button>
+        <button class="pill" id="btn-dijkstra" onclick="runAlgorithm('dijkstra')">Dijkstra</button>
+        <button class="pill" id="btn-backtrack" onclick="runAlgorithm('backtrack')">DFS</button>
+      </div>
+
+      <div class="speed-group">
+        <span>Speed</span>
+        <button class="speed-btn" data-speed="slow" onclick="setSpeed('slow')">Slow</button>
+        <button class="speed-btn active" data-speed="medium" onclick="setSpeed('medium')">Medium</button>
+        <button class="speed-btn" data-speed="fast" onclick="setSpeed('fast')">Fast</button>
+      </div>
+
+      <div class="action-group">
+        <button class="action-btn" onclick="clearPath()">Clear Path</button>
+        <button class="action-btn" onclick="resetToPreset()">Reset Maze</button>
+      </div>
+    </section>
+
+    <section class="tables">
+      <article class="card">
+        <h2>Distance Vector Table</h2>
+        <div class="table-wrap">
+          <table class="grid-table">
+            <thead>
+              <tr>
+                <th>Node</th>
+                <th>Distance</th>
+                <th>Via</th>
+                <th>State</th>
+              </tr>
+            </thead>
+            <tbody id="dist-tbody"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Comparison Table</h2>
+        <div class="table-wrap">
+          <table class="grid-table">
+            <thead>
+              <tr>
+                <th>Algorithm</th>
+                <th>Visited</th>
+                <th>Path Length</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody id="compare-tbody">
+              <tr><td>A*</td><td id="cmp-v-astar">—</td><td id="cmp-p-astar">—</td><td id="cmp-t-astar">—</td></tr>
+              <tr><td>Dijkstra</td><td id="cmp-v-dijkstra">—</td><td id="cmp-p-dijkstra">—</td><td id="cmp-t-dijkstra">—</td></tr>
+              <tr><td>DFS</td><td id="cmp-v-backtrack">—</td><td id="cmp-p-backtrack">—</td><td id="cmp-t-backtrack">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
